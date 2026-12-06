@@ -827,6 +827,10 @@ input, select, textarea, [data-baseweb="select"], [data-testid="stSelectbox"] {{
 }}
 /* o Streamlit escreve `background` inline no <svg> mesmo com theme=None */
 [data-testid="stPlotlyChart"] .main-svg {{ background: transparent !important; }}
+/* gráfico sem card: envolver em st.container(key="chart_plain...") */
+[class*="st-key-chart_plain"] [data-testid="stPlotlyChart"] {{
+  background: transparent; border: none; box-shadow: none; padding: 0;
+}}
 
 /* --- alertas --- */
 [data-testid="stAlert"] {{ border-radius: var(--radius); border: 1px solid var(--border); }}

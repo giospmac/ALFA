@@ -150,8 +150,10 @@ def _plot_cumulative_returns(history: pd.DataFrame) -> None:
             name=col
         ))
     _apply_alfa_style(fig)
-    fig.update_yaxes(ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
+    fig.update_xaxes(showline=False)
+    fig.update_yaxes(ticksuffix="%", showgrid=False)
+    with st.container(key="chart_plain_cumulative"):
+        st.plotly_chart(fig, use_container_width=True, theme=None, config={"displayModeBar": False})
 
 
 def _plot_drawdown(history: pd.DataFrame) -> None:
